@@ -5,6 +5,7 @@ import { TrendingUp, ShoppingBag, Users, Package, AlertTriangle, FileText, Gift,
 import AdminCouponManage from "../components/AdminCouponManage.jsx";
 import AdminSupportTickets from "../components/AdminSupportTickets.jsx";
 import AdminReviews from "../components/AdminReviews.jsx";
+import AdminDeliveryManage from "../components/AdminDeliveryManage.jsx";
 
 export default function AdminDashboard() {
   const [searchParams] = useSearchParams();
@@ -43,7 +44,7 @@ export default function AdminDashboard() {
   return (
     <div style={{ display: "grid", gap: "20px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--border-color)", paddingBottom: "14px", flexWrap: "wrap", gap: "10px" }}>
-        <h1 style={{ margin: 0, fontSize: "28px", color: "white", fontFamily: "var(--font-heading)" }}>Admin Operations Panel</h1>
+        <h1 style={{ margin: 0, fontSize: "28px", color: "var(--text-primary)", fontFamily: "var(--font-heading)" }}>Admin Operations Panel</h1>
       </div>
 
       {loading ? (
@@ -63,7 +64,7 @@ export default function AdminDashboard() {
                   </div>
                   <div>
                     <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>Total Revenue</span>
-                    <strong style={{ display: "block", fontSize: "20px", color: "white" }}>₹{totalRevenue.toLocaleString("en-IN")}</strong>
+                    <strong style={{ display: "block", fontSize: "20px", color: "var(--text-primary)" }}>₹{totalRevenue.toLocaleString("en-IN")}</strong>
                   </div>
                 </div>
 
@@ -74,7 +75,7 @@ export default function AdminDashboard() {
                   </div>
                   <div>
                     <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>Total Orders</span>
-                    <strong style={{ display: "block", fontSize: "20px", color: "white" }}>{orders.length} Placed</strong>
+                    <strong style={{ display: "block", fontSize: "20px", color: "var(--text-primary)" }}>{orders.length} Placed</strong>
                   </div>
                 </div>
 
@@ -85,7 +86,7 @@ export default function AdminDashboard() {
                   </div>
                   <div>
                     <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>Active Customers</span>
-                    <strong style={{ display: "block", fontSize: "20px", color: "white" }}>{totalCustomersCount} Users</strong>
+                    <strong style={{ display: "block", fontSize: "20px", color: "var(--text-primary)" }}>{totalCustomersCount} Users</strong>
                   </div>
                 </div>
 
@@ -96,7 +97,7 @@ export default function AdminDashboard() {
                   </div>
                   <div>
                     <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>Low Stock Items</span>
-                    <strong style={{ display: "block", fontSize: "20px", color: "white" }}>{lowStockProducts.length} Items</strong>
+                    <strong style={{ display: "block", fontSize: "20px", color: "var(--text-primary)" }}>{lowStockProducts.length} Items</strong>
                   </div>
                 </div>
 
@@ -107,7 +108,7 @@ export default function AdminDashboard() {
                 
                 {/* Recent Orders table */}
                 <div className="admin-table-wrap" style={{ padding: "20px" }}>
-                  <h3 style={{ margin: "0 0 12px", color: "white", fontSize: "16px" }}>Recent Orders</h3>
+                  <h3 style={{ margin: "0 0 12px", color: "var(--text-primary)", fontSize: "16px" }}>Recent Orders</h3>
                   <table className="admin-table" style={{ fontSize: "12px" }}>
                     <thead>
                       <tr>
@@ -132,7 +133,7 @@ export default function AdminDashboard() {
 
                 {/* Low Stock Alerts list */}
                 <div className="admin-table-wrap" style={{ padding: "20px" }}>
-                  <h3 style={{ margin: "0 0 12px", color: "white", fontSize: "16px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <h3 style={{ margin: "0 0 12px", color: "var(--text-primary)", fontSize: "16px", display: "flex", alignItems: "center", gap: "6px" }}>
                     <AlertTriangle size={16} style={{ color: "var(--secondary)" }} /> Low Stock Inventory Alerts
                   </h3>
                   <table className="admin-table" style={{ fontSize: "12px" }}>
@@ -169,6 +170,9 @@ export default function AdminDashboard() {
 
           {/* TAB 4: Reviews */}
           {activeTab === "reviews" && <AdminReviews />}
+
+          {/* TAB 5: Delivery Partners */}
+          {activeTab === "delivery" && <AdminDeliveryManage />}
         </>
       )}
     </div>

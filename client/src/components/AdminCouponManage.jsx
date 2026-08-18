@@ -69,7 +69,7 @@ export default function AdminCouponManage() {
     <div className="admin-coupon-layout">
       {/* Create form */}
       <form onSubmit={handleCreate} className="admin-form" style={{ width: "100%", alignContent: "start", gap: "12px", background: "rgba(255,255,255,0.015)" }}>
-        <h3 style={{ margin: 0, color: "white" }}>Create Coupon</h3>
+        <h3 style={{ margin: 0, color: "var(--text-primary)" }}>Create Coupon</h3>
         {err && <p className="form-error" style={{ margin: 0 }}>{err}</p>}
         {msg && <p style={{ color: "#10b981", margin: 0, fontSize: "12px" }}>{msg}</p>}
 
@@ -80,7 +80,7 @@ export default function AdminCouponManage() {
 
         <label>
           Discount Type
-          <select value={discountType} onChange={(e) => setDiscountType(e.target.value)} style={{ background: "var(--bg-app)", color: "white", padding: "8px" }}>
+          <select value={discountType} onChange={(e) => setDiscountType(e.target.value)} style={{ background: "var(--bg-app)", color: "var(--text-primary)", padding: "8px" }}>
             <option value="percentage">Percentage (%)</option>
             <option value="flat">Flat Amount (₹)</option>
           </select>
@@ -108,7 +108,7 @@ export default function AdminCouponManage() {
 
       {/* Coupons List */}
       <div className="admin-table-wrap" style={{ background: "rgba(255,255,255,0.015)", padding: "18px" }}>
-        <h3 style={{ margin: "0 0 14px", color: "white" }}>Active Coupons</h3>
+        <h3 style={{ margin: "0 0 14px", color: "var(--text-primary)" }}>Active Coupons</h3>
         <table className="admin-table" style={{ fontSize: "13px" }}>
           <thead>
             <tr>
@@ -126,7 +126,7 @@ export default function AdminCouponManage() {
             ) : (
               coupons.map((coupon) => (
                 <tr key={coupon._id}>
-                  <td style={{ fontWeight: 700, color: "white" }}>
+                  <td style={{ fontWeight: 700, color: "var(--text-primary)" }}>
                     <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Tag size={12} /> {coupon.code}</span>
                   </td>
                   <td>{coupon.discountType}</td>

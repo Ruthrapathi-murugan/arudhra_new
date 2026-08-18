@@ -39,7 +39,7 @@ export default function AdminOrders() {
 
   return (
     <div style={{ display: "grid", gap: "20px" }}>
-      <h1 style={{ margin: 0, fontSize: "28px", color: "white", fontFamily: "var(--font-heading)" }}>Orders</h1>
+      <h1 style={{ margin: 0, fontSize: "28px", color: "var(--text-primary)", fontFamily: "var(--font-heading)" }}>Orders</h1>
       {message && <p className="notice">{message}</p>}
       <div className="admin-table-wrap">
         <table className="admin-table">
@@ -67,7 +67,26 @@ export default function AdminOrders() {
                 <tr key={order._id}>
                   <td>#{orderId}</td>
                   <td>{order.user?.name}<br /><small>{order.user?.phone}</small></td>
-                  <td>{order.items.map((item) => `${item.name} x ${item.quantity}`).join(", ")}</td>
+                  <td>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                      {order.items.map((item, index) => (
+                        <div key={index} style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                          {item.image ? (
+                            <img 
+                              src={item.image} 
+                              alt={item.name} 
+                              style={{ width: "36px", height: "36px", objectFit: "cover", borderRadius: "4px", border: "1px solid var(--border-color)" }} 
+                            />
+                          ) : (
+                            <div style={{ width: "36px", height: "36px", borderRadius: "4px", background: "var(--bg-surface-elevated)", border: "1px solid var(--border-color)" }} />
+                          )}
+                          <span style={{ fontSize: "13px" }}>
+                            {item.name} <strong style={{ color: "var(--accent-gold)" }}>x {item.quantity}</strong>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </td>
                   <td>₹{order.totalPrice}</td>
                   <td>
                     <select value={order.status} onChange={(event) => updateStatus(order._id, event.target.value)}>

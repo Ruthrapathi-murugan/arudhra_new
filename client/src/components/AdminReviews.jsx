@@ -52,7 +52,7 @@ export default function AdminReviews() {
 
   return (
     <div className="admin-table-wrap" style={{ marginTop: "14px", background: "rgba(255,255,255,0.015)" }}>
-      <h3 style={{ margin: "0 0 14px", color: "white" }}>Customer Reviews Moderation</h3>
+      <h3 style={{ margin: "0 0 14px", color: "var(--text-primary)" }}>Customer Reviews Moderation</h3>
       
       <table className="admin-table" style={{ fontSize: "13px" }}>
         <thead>
@@ -74,7 +74,7 @@ export default function AdminReviews() {
                 <td>
                   <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                     <img src={rev.product?.image} alt="prod" style={{ width: "36px", height: "36px", objectFit: "cover", borderRadius: "4px" }} />
-                    <span style={{ fontWeight: 600, color: "white" }}>{rev.product?.name}</span>
+                    <span style={{ fontWeight: 600, color: "var(--text-primary)" }}>{rev.product?.name}</span>
                   </div>
                 </td>
                 <td>
@@ -100,7 +100,7 @@ export default function AdminReviews() {
                         value={replyText}
                         onChange={(e) => setReplyText(e.target.value)}
                         placeholder="Write admin reply..."
-                        style={{ padding: "4px 8px", background: "var(--bg-app)", color: "white", border: "1px solid var(--border-color)", borderRadius: "4px", fontSize: "11px" }}
+                        style={{ padding: "4px 8px", background: "var(--bg-app)", color: "var(--text-primary)", border: "1px solid var(--border-color)", borderRadius: "4px", fontSize: "11px" }}
                         required
                       />
                       <button type="submit" style={{ padding: "4px 10px", fontSize: "11px", width: "auto" }}>Send</button>

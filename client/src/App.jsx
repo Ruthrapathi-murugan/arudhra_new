@@ -22,6 +22,7 @@ import Offers from "./pages/Offers.jsx";
 import Profile from "./pages/Profile.jsx";
 import TrackOrder from "./pages/TrackOrder.jsx";
 import DeliveryPortal from "./pages/DeliveryPortal.jsx";
+import DeliveryLogin from "./pages/DeliveryLogin.jsx";
 
 export default function App() {
   const location = useLocation();
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/login" element={<Login />} />
           <Route path="/admin-login" element={<AdminLogin />} />
+          <Route path="/delivery-login" element={<DeliveryLogin />} />
           <Route path="/register" element={<Register />} />
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/order/:id/track" element={<ProtectedRoute><TrackOrder /></ProtectedRoute>} />

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Package, ShoppingBag, Gift, LifeBuoy, MessageSquare, LogOut, Sun, Moon } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingBag, Users, Gift, LifeBuoy, MessageSquare, LogOut, Sun, Moon } from "lucide-react";
 import { useAuth } from "../store/AuthContext.jsx";
 
 export default function AdminLayout({ children }) {
@@ -85,6 +85,13 @@ export default function AdminLayout({ children }) {
           >
             <ShoppingBag size={18} />
             <span>Orders</span>
+          </Link>
+          <Link
+            to="/admin?tab=delivery"
+            className={`sidebar-link ${isTabActive("/admin", "delivery") ? "active" : ""}`}
+          >
+            <Users size={18} />
+            <span>Delivery Partners</span>
           </Link>
           <Link
             to="/admin?tab=coupons"

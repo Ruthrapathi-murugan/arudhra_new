@@ -12,6 +12,7 @@ export default function Header() {
   const { totalItems } = useCart();
   const [isBouncing, setIsBouncing] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [isLightMode, setIsLightMode] = useState(
     () => localStorage.getItem("theme") === "light"
   );
@@ -47,6 +48,15 @@ export default function Header() {
           <span>🚚 Free delivery on orders above ₹2,000 within 5 km radius | ⏰ Delivery: 9:00 AM - 9:00 PM (All Days)</span>
         </div>
         <div className="topbar">
+          <div className="header-mobile-left hide-on-desktop">
+            <button className="mobile-menu-trigger" onClick={() => setIsMenuOpen(true)} aria-label="Open menu">
+              <Menu size={24} />
+            </button>
+            <button className="plain-action" onClick={() => setIsLightMode(!isLightMode)} aria-label="Toggle theme">
+              {isLightMode ? <Moon size={20} /> : <Sun size={20} />}
+            </button>
+          </div>
+
           <div className="topbar-header">
             <Link className="brand" to="/">
               <img src="/hero/logo.png" alt="Aarudhra Smart Store Logo" className="brand-logo" />
@@ -56,7 +66,8 @@ export default function Header() {
               </div>
             </Link>
           </div>
-          <form className="search" onSubmit={onSearch}>
+          
+          <form className={`search ${isMobileSearchOpen ? "mobile-open" : ""}`} onSubmit={onSearch}>
             <select aria-label="Category" onChange={(e) => navigate(`/shop?category=${encodeURIComponent(e.target.value)}`)}>
               <option value="">All</option>
               <option value="School Essentials">School</option>
@@ -66,29 +77,33 @@ export default function Header() {
             <input name="keyword" placeholder="Search school bags, pooja items, appliances..." />
             <button aria-label="Search" type="submit"><Search size={20} /></button>
           </form>
+
           <div className="header-actions">
-            <button className="plain-action" onClick={() => setIsLightMode(!isLightMode)} aria-label="Toggle theme" style={{ padding: "8px 10px" }}>
+            <button className="plain-action hide-on-mobile" onClick={() => setIsLightMode(!isLightMode)} aria-label="Toggle theme" style={{ padding: "8px 10px" }}>
               {isLightMode ? <Moon size={18} /> : <Sun size={18} />}
             </button>
+            
+            <button className="plain-action hide-on-desktop" onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)} aria-label="Toggle search">
+              <Search size={22} />
+            </button>
+
             {user ? (
-              <Link className="plain-action" to="/profile">
-                <UserRound size={18} />
-                <span>{user.name.split(" ")[0]}</span>
+              <Link className="plain-action" to="/profile" aria-label="Profile">
+                <UserRound size={22} />
+                <span className="hide-on-mobile">{user.name.split(" ")[0]}</span>
               </Link>
             ) : (
-              <Link className="plain-action" to="/login">
-                <UserRound size={18} />
-                <span>Sign in</span>
+              <Link className="plain-action" to="/login" aria-label="Sign in">
+                <UserRound size={22} />
+                <span className="hide-on-mobile">Sign in</span>
               </Link>
             )}
-            <Link className={`cart-link ${isBouncing ? "bounce" : ""}`} to="/cart">
-              <ShoppingCart size={21} />
-              <strong>{totalItems}</strong>
-              <span>Cart</span>
+
+            <Link className={`cart-link ${isBouncing ? "bounce" : ""}`} to="/cart" aria-label="Cart">
+              <ShoppingCart size={22} />
+              <strong className="cart-badge">{totalItems}</strong>
+              <span className="hide-on-mobile">Cart</span>
             </Link>
-            <button className="mobile-menu-trigger" onClick={() => setIsMenuOpen(true)} aria-label="Open menu" style={{ padding: "8px 10px" }}>
-              <Menu size={24} />
-            </button>
           </div>
         </div>
         {!isAdminPath && (

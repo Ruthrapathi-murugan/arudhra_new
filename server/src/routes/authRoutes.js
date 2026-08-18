@@ -191,4 +191,86 @@ router.delete(
   })
 );
 
+// Admin: Get delivery persons list
+router.get(
+  "/delivery-persons",
+  protect,
+  adminOnly,
+  asyncHandler(async (req, res) => {
+    const deliveryPersons = await User.find({ role: "delivery" }).sort({ createdAt: -1 });
+    res.json(deliveryPersons);
+  })
+);
+
+// Admin: Create delivery person
+router.post(
+  "/delivery-persons",
+  protect,
+  adminOnly,
+  asyncHandler(async (req, res) => {
+    const { name, email, phone, password, address } = req.body;
+
+    const exists = await User.findOne({ email });
+    if (exists) {
+      res.status(400);
+      throw new Error("User with this email already exists");
+    }
+
+    const deliveryPerson = await User.create({
+      name,
+      email,
+      phone,
+      password,
+      address,
+      role: "delivery"
+    });
+
+    res.status(201).json(deliveryPerson);
+  })
+);
+
+// Admin: Update delivery person
+router.put(
+  "/delivery-persons/:id",
+  protect,
+  adminOnly,
+  asyncHandler(async (req, res) => {
+    const { name, email, phone, password, address } = req.body;
+    const user = await User.findById(req.params.id);
+
+    if (!user || user.role !== "delivery") {
+      res.status(404);
+      throw new Error("Delivery partner not found");
+    }
+
+    user.name = name || user.name;
+    user.email = email || user.email;
+    user.phone = phone || user.phone;
+    user.address = address || user.address;
+
+    if (password) {
+      user.password = password;
+    }
+
+    const updatedUser = await user.save();
+    res.json(updatedUser);
+  })
+);
+
+// Admin: Delete delivery person
+router.delete(
+  "/delivery-persons/:id",
+  protect,
+  adminOnly,
+  asyncHandler(async (req, res) => {
+    const user = await User.findById(req.params.id);
+    if (!user || user.role !== "delivery") {
+      res.status(404);
+      throw new Error("Delivery partner not found");
+    }
+    await user.deleteOne();
+    res.json({ message: "Delivery partner deleted successfully" });
+  })
+);
+
 export default router;

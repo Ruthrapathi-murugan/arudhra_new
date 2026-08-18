@@ -249,6 +249,103 @@ button {
   transition: var(--transition-smooth);
 }
 
+.hide-on-desktop {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .hide-on-desktop {
+    display: flex !important;
+  }
+  .hide-on-mobile {
+    display: none !important;
+  }
+  
+  .topbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  
+  .header-mobile-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .header-mobile-left .plain-action,
+  .header-mobile-left .mobile-menu-trigger {
+    padding: 6px;
+    background: transparent;
+    border: none;
+  }
+
+  .topbar-header {
+    position: static;
+    transform: none;
+    justify-self: center;
+    min-width: 0;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand-logo {
+    height: 26px;
+  }
+  .brand-text span {
+    font-size: 16px;
+  }
+  .brand-text small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+  .plain-action, .cart-link {
+    padding: 6px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+  .plain-action:hover, .cart-link:hover {
+    background: transparent;
+    box-shadow: none;
+  }
+  
+  .cart-link {
+    position: relative;
+  }
+  .cart-badge {
+    position: absolute;
+    top: 2px;
+    right: -2px;
+    background: var(--secondary);
+    color: white;
+    font-size: 10px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    animation: none !important;
+    background: var(--primary);
+  }
+
+  .search {
+    display: none;
+    grid-column: 1 / -1;
+    margin-top: 6px;
+  }
+  .search.mobile-open {
+    display: grid;
+    animation: fadeIn 0.2s ease-out forwards;
+  }
+}
+
 .search:focus-within {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), var(--shadow-glow);
@@ -580,7 +677,14 @@ button {
 }
 
 .category-strip::-webkit-scrollbar {
-  display: none; /* Safari and Chrome */
+  height: 6px;
+}
+.category-strip::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+.category-strip::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .category-strip button {
@@ -594,6 +698,7 @@ button {
   font-size: 14px;
   box-shadow: var(--shadow-sm);
   transition: var(--transition-smooth);
+  white-space: nowrap;
 }
 
 .category-strip button:hover {
@@ -607,6 +712,14 @@ button {
   border-color: var(--primary);
   color: white;
   box-shadow: 0 8px 16px rgba(99, 102, 241, 0.25);
+}
+
+@media (min-width: 768px) {
+  .category-strip {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    justify-content: center; /* Optional: centers the pills on desktop */
+  }
 }
 
 /* Cards & Sections Layout */
@@ -1310,7 +1423,7 @@ button {
 }
 
 .admin-table th {
-  color: white;
+  color: var(--text-primary);
   font-weight: 700;
   font-family: var(--font-heading);
   background: rgba(255, 255, 255, 0.02);

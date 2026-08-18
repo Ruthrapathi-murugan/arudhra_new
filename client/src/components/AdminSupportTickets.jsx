@@ -48,7 +48,7 @@ export default function AdminSupportTickets() {
     <div className="admin-support-layout">
       {/* Sidebar ticket selector */}
       <div className="buy-box" style={{ padding: "16px", height: "fit-content", display: "grid", gap: "8px", background: "rgba(255,255,255,0.015)" }}>
-        <h3 style={{ margin: "0 0 10px", color: "white" }}>Support Threads</h3>
+        <h3 style={{ margin: "0 0 10px", color: "var(--text-primary)" }}>Support Threads</h3>
         {tickets.length === 0 ? (
           <p style={{ color: "var(--text-muted)", fontSize: "13px" }}>No support tickets found.</p>
         ) : (
@@ -62,7 +62,7 @@ export default function AdminSupportTickets() {
                 border: "1px solid var(--border-color)",
                 cursor: "pointer",
                 background: selectedTicket?._id === t._id ? "var(--primary-gradient)" : "transparent",
-                color: "white"
+                color: "var(--text-primary)"
               }}
             >
               <div style={{ fontWeight: 700, fontSize: "13px" }}>{t.subject}</div>
@@ -86,7 +86,7 @@ export default function AdminSupportTickets() {
             {/* Header info */}
             <div style={{ display: "flex", justifyBetween: "space-between", alignItems: "center", borderBottom: "1px solid var(--border-color)", paddingBottom: "10px" }}>
               <div>
-                <h3 style={{ margin: 0, color: "white" }}>{selectedTicket.subject}</h3>
+                <h3 style={{ margin: 0, color: "var(--text-primary)" }}>{selectedTicket.subject}</h3>
                 <small style={{ color: "var(--text-secondary)" }}>User: {selectedTicket.userName} | Status: {selectedTicket.status}</small>
               </div>
               <div style={{ marginLeft: "auto" }}>
@@ -106,7 +106,7 @@ export default function AdminSupportTickets() {
                   style={{
                     alignSelf: msg.sender === "admin" ? "end" : "start",
                     background: msg.sender === "admin" ? "var(--primary-gradient)" : "var(--bg-surface-elevated)",
-                    color: "white",
+                    color: "var(--text-primary)",
                     padding: "10px 14px",
                     borderRadius: "12px",
                     maxWidth: "70%",
@@ -128,7 +128,7 @@ export default function AdminSupportTickets() {
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                   placeholder="Type administrative reply response..."
-                  style={{ background: "var(--bg-app)", color: "white", border: "1px solid var(--border-color)", borderRadius: "30px", padding: "10px 20px" }}
+                  style={{ background: "var(--bg-app)", color: "var(--text-primary)", border: "1px solid var(--border-color)", borderRadius: "30px", padding: "10px 20px" }}
                   required
                 />
                 <button type="submit" style={{ width: "42px", height: "42px", borderRadius: "50%", padding: 0, display: "grid", placeItems: "center" }}>

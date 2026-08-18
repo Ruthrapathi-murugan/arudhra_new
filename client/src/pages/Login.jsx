@@ -5,7 +5,7 @@ import { api } from "../api.js";
 
 export default function Login() {
   const navigate = useNavigate();
-  const { login, loginOtp, loginGoogle } = useAuth();
+  const { login, loginOtp, loginGoogle, logout } = useAuth();
   const [error, setError] = useState("");
   const [loginMethod, setLoginMethod] = useState("password"); // "password" or "otp"
 
@@ -30,12 +30,13 @@ export default function Login() {
                 try {
                   const user = await loginGoogle(response.credential);
                   if (user.role === "admin") {
+                    await logout();
                     setError("Please use the admin login page.");
-                    navigate("/admin-login");
                     return;
                   }
                   if (user.role === "delivery") {
-                    navigate("/delivery");
+                    await logout();
+                    setError("Delivery partners must use the Delivery Login page.");
                     return;
                   }
                   navigate("/");
@@ -105,13 +106,14 @@ export default function Login() {
       }
 
       if (user.role === "admin") {
+        await logout();
         setError("Please use the admin login page.");
-        navigate("/admin-login");
         return;
       }
 
       if (user.role === "delivery") {
-        navigate("/delivery");
+        await logout();
+        setError("Delivery partners must use the Delivery Login page.");
         return;
       }
 
